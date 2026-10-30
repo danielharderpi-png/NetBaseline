@@ -1,38 +1,43 @@
-<div align="center">
+ <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=200&section=header&text=NetBaseline&fontSize=50&animation=fadeIn&fontAlignY=38&desc=Lightweight%20SMB%20Network%20Auditor%20%7C%20Local-First%20Security&descAlignY=51&descAlign=62" />
 </div>
 
 ### 🛡️ Non-Destructive SMB Network Security Baseline Auditor
-A standalone desktop auditing engine engineered for mom-and-pop shops, small clinics, and local commercial environments[cite: 7]. Conducts fast, read-only discovery scans across local broadcast domains to identify exposed administrative interfaces, unsegmented infrastructure, and critical access gaps[cite: 7].
 
-Built strictly around an **Evidence & Findings** framework—producing clean, executive-ready single-page PDF reports that map observations directly to real-world risk and remediation priorities[cite: 7].
+NetBaseline is a standalone desktop auditing engine designed for small businesses, local clinics, and commercial environments. It conducts fast, read-only discovery scans across local network segments to identify exposed administrative interfaces, unsegmented infrastructure, and potential access control weaknesses.
+
+Built around an **Evidence & Findings** framework, NetBaseline turns network observations into clean, executive-ready, single-page PDF reports that connect identified risks with practical remediation priorities.
 
 ---
 
 ### 🚀 Capabilities & Core Engine
 
 * **Layer 2 Host Discovery & Hardware Resolution**
-  * Automated broadcast domain calculation (`/24` subnet resolution)[cite: 3].
-  * High-speed Layer 2 ARP sweeps via **Scapy** to map active network hosts without triggering firewall blocks[cite: 3, 7].
-  * Automated OUI MAC resolution via `mac-vendor-lookup` to fingerprint endpoint hardware (e.g., Dell, ASRock, IoT appliances)[cite: 3, 7].
+  * Automated broadcast domain calculation with `/24` subnet resolution.
+  * High-speed Layer 2 ARP sweeps using **Scapy** to identify active hosts across the local network.
+  * Automated OUI/MAC vendor resolution using `mac-vendor-lookup` to identify likely endpoint manufacturers, including Dell, ASRock, and other hardware vendors.
 
 * **Perimeter & Router Gateway Hardening Checks**
-  * Dynamic gateway resolution from local routing tables[cite: 3].
-  * Targeted HTTP Basic Authentication challenges against administrative router portals[cite: 3, 7].
-  * Intelligent `401 Unauthorized` filtering to prevent false positives against public landing/setup pages.
+  * Dynamic gateway detection using local routing tables.
+  * Targeted HTTP authentication checks against administrative router portals.
+  * Intelligent `401 Unauthorized` response filtering to distinguish authentication-protected interfaces from public landing and setup pages.
 
 * **Targeted Critical Port Mapping**
-  * Rapid TCP connection sweeps restricted strictly to high-risk administrative services: **FTP (21)**, **Telnet (23)**, **SMB (445)**, and **RDP (3389)**[cite: 7].
-  * Zero fuzzing, zero exploitation payloads—strictly observational polling[cite: 7].
+  * Rapid TCP connection sweeps restricted to commonly exposed administrative services:
+    * FTP (21)
+    * Telnet (23)
+    * SMB (445)
+    * RDP (3389)
+  * No fuzzing, exploitation payloads, or brute-force attempts. All checks are observational.
 
 * **Anonymous SMB Null-Session Testing**
-  * Direct probing of exposed port 445 instances using `pysmb`[cite: 7].
-  * Verifies unauthenticated guest access to local network storage and shared drives[cite: 7].
+  * Direct probing of exposed SMB services using `pysmb`.
+  * Tests for unauthenticated guest access to network storage and shared resources.
 
 * **Automated PDF Executive Reporting**
-  * Clean, 1-page client-facing audit summaries generated dynamically via **ReportLab**[cite: 5, 7].
-  * Color-coded risk tracking with specific credential/share exposure proof[cite: 5].
-  * Native desktop file save dialog supporting local drives, external media, and synced Google Drive mounts[cite: 8].
+  * Dynamically generated, single-page client-facing audit summaries using **ReportLab**.
+  * Color-coded risk classifications with supporting evidence for identified credential and share exposure issues.
+  * Native desktop save dialog supporting local drives, external storage, and synced Google Drive locations.
 
 ---
 
@@ -42,20 +47,23 @@ Built strictly around an **Evidence & Findings** framework—producing clean, ex
   <a href="#"><img src="https://skillicons.dev/icons?i=python,git,windows,linux,vscode&perline=15" alt="Tech Stack Icons" /></a>
 </p>
 
-*   **Core Logic:** Python 3 (Scapy, pysmb, Requests, mac-vendor-lookup)
-*   **Interface:** CustomTkinter (Threaded asynchronous GUI, live stdout redirection)[cite: 3]
-*   **Reporting:** ReportLab PDF Engine[cite: 5]
-*   **Driver Layer:** Npcap (Required on Windows for raw packet capture)
+* **Core Logic:** Python 3, Scapy, pysmb, Requests, mac-vendor-lookup
+* **Interface:** CustomTkinter with threaded asynchronous scanning and live console output
+* **Reporting:** ReportLab PDF generation engine
+* **Driver Layer:** Npcap (required on Windows for raw packet capture)
 
 ---
 
 ### ⚖️ Rules of Engagement & Legal Framework
 
-NetBaseline is explicitly designed to operate under strict Rules of Engagement (ROE)[cite: 7]:
-* **Read-Only / Non-Destructive:** Zero penetration testing payloads, no stress testing, no brute-forcing[cite: 7].
-* **Zero Configuration Changes:** The baseline engine will never modify routing tables, firewall ACLs, or device credentials[cite: 7].
-* **Zero Data Extraction:** Zero client records, customer data, or payment information are accessed, downloaded, or cached[cite: 7].
-* **Governing Agreements:** Paired with an on-site *Authorization to Test & Scope of Work (SOW)* and *Hold Harmless Agreement* limiting liability to the engagement fee[cite: 7].
+NetBaseline is designed around strict **Rules of Engagement (ROE)** to keep network assessments controlled, transparent, and non-destructive.
+
+* **Read-Only / Non-Destructive:** No penetration testing payloads, stress testing, exploitation, or brute-force activity.
+* **Zero Configuration Changes:** The auditing engine does not modify routing tables, firewall ACLs, device configurations, or credentials.
+* **No Client Record Collection:** The tool does not download or retain customer records, payment information, or other business data as part of its baseline assessment.
+* **Authorized Assessments Only:** Engagements are paired with an on-site *Authorization to Test & Scope of Work (SOW)* and a *Hold Harmless Agreement* establishing the authorized testing scope and engagement terms.
+
+NetBaseline is intended for authorized assessments of networks where the operator has received explicit permission to conduct testing.
 
 ---
 
