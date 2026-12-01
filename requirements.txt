@@ -4,3 +4,4 @@ reportlab
 mac-vendor-lookup
 pysmb
 requests
+pillow

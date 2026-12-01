@@ -1,69 +1,87 @@
- <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=200&section=header&text=NetBaseline&fontSize=50&animation=fadeIn&fontAlignY=38&desc=Lightweight%20SMB%20Network%20Auditor%20%7C%20Local-First%20Security&descAlignY=51&descAlign=62" />
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=200&section=header&text=NetBaseline&fontSize=50&animation=fadeIn&fontAlignY=38&desc=Lightweight%20SMB%20Network%20%26%20Baseline%20Auditor%20%7C%20Local-First%20Security&descAlignY=51&descAlign=62" />
 </div>
 
-### 🛡️ Non-Destructive SMB Network Security Baseline Auditor
+### 🛡️ Non-Destructive SMB Network Security & Baseline Auditor (`v2.0.0`)
 
-NetBaseline is a standalone desktop auditing engine designed for small businesses, local clinics, and commercial environments. It conducts fast, read-only discovery scans across local network segments to identify exposed administrative interfaces, unsegmented infrastructure, and potential access control weaknesses.
-
-Built around an **Evidence & Findings** framework, NetBaseline turns network observations into clean, executive-ready, single-page PDF reports that connect identified risks with practical remediation priorities.
+**NetBaseline** is a standalone, local-first desktop security auditing engine engineered for small-to-medium businesses, clinics, offices, and IT consultants. It performs fast, strictly read-only discovery sweeps across local networks to uncover exposed services, weak gateway defaults, TLS hygiene issues, and configuration drift over time—translating every technical finding into **plain-English client explanations** and **executive-ready deliverables**.
 
 ---
 
-### 🚀 Capabilities & Core Engine
+### ✨ What's New in v2.0.0
 
-* **Layer 2 Host Discovery & Hardware Resolution**
-  * Automated broadcast domain calculation with `/24` subnet resolution.
-  * High-speed Layer 2 ARP sweeps using **Scapy** to identify active hosts across the local network.
-  * Automated OUI/MAC vendor resolution using `mac-vendor-lookup` to identify likely endpoint manufacturers, including Dell, ASRock, and other hardware vendors.
-
-* **Perimeter & Router Gateway Hardening Checks**
-  * Dynamic gateway detection using local routing tables.
-  * Targeted HTTP authentication checks against administrative router portals.
-  * Intelligent `401 Unauthorized` response filtering to distinguish authentication-protected interfaces from public landing and setup pages.
-
-* **Targeted Critical Port Mapping**
-  * Rapid TCP connection sweeps restricted to commonly exposed administrative services:
-    * FTP (21)
-    * Telnet (23)
-    * SMB (445)
-    * RDP (3389)
-  * No fuzzing, exploitation payloads, or brute-force attempts. All checks are observational.
-
-* **Anonymous SMB Null-Session Testing**
-  * Direct probing of exposed SMB services using `pysmb`.
-  * Tests for unauthenticated guest access to network storage and shared resources.
-
-* **Automated PDF Executive Reporting**
-  * Dynamically generated, single-page client-facing audit summaries using **ReportLab**.
-  * Color-coded risk classifications with supporting evidence for identified credential and share exposure issues.
-  * Native desktop save dialog supporting local drives, external storage, and synced Google Drive locations.
+* **True Baseline Snapshots & Drift Comparison (`Baseline Diff`)**: Save `.netbaseline.json` snapshots automatically or on demand and compare scans by normalized MAC address to spot **new/rogue devices**, **offline assets**, **IP changes**, **newly opened ports**, **remediated services**, and **score deltas**.
+* **Weighted Risk Scoring & Posture Grading (`A+` to `F`)**: 5-tier severity model (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `SECURE`), 0–100 host/network scores, and an automatically grouped **Prioritized Remediation Roadmap**.
+* **3 Scan Profiles & 32-Port Protocol Catalog**:
+  * **Quick (14 ports)**: Core admin, web, SMB, printer, camera, and remote access ports.
+  * **Standard (24 ports)**: Recommended SMB profile adding databases (`MSSQL`, `MySQL`, `PostgreSQL`, `Redis`), `MQTT`, `VNC`, `LDAP`, `SNMP`, `DNS`, and `UPnP/SSDP`.
+  * **Deep (32 ports)**: Full sweep adding `POP3`, `IMAP`, `LDAPS`, `WinRM (5985/5986)`, unauthenticated `Docker API (2375)`, `Elasticsearch (9200)`, and `MongoDB (27017)`.
+* **True UDP & Hostname Discovery**: Active read-only **UDP/161 SNMP** community checks (`public`/`private`), **UDP/53 DNS** open-recursion checks, **UDP/1900 UPnP/SSDP** discovery, and **UDP/137 NetBIOS (`NBSTAT`)** hostname fallback.
+* **TLS Certificate & HTTP Intelligence**: Inspects HTTPS/LDAPS/WinRM-HTTPS certificates for **expired**, **expiring (<30 days)**, **self-signed**, or **deprecated TLS (1.0/1.1)** protocols, and detects safe `HTTP → HTTPS` redirects without false positives.
+* **Adapter & Custom CIDR Selector**: Auto-detects active IPv4 interfaces with real subnet masks (no longer locked to `/24`) and supports CIDR, IP ranges (`192.168.1.1-50`), or comma-separated lists, with automatic TCP-sweep fallback if Npcap is unavailable.
+* **Executive Multi-Format Deliverables**:
+  * **Branded PDF Report** with NetBaseline logo, client/site/auditor metadata, KPI posture summary, remediation roadmap, wrapped inventory tables, optional baseline drift summary, and optional plain-English appendix.
+  * **Interactive HTML Report** (offline single-file deliverable with live search, severity filters, Dark/Light mode, and Client Plain-English toggle).
+  * **Excel-Ready CSV** and **Portable JSON Baseline**.
+* **Quality-of-Life Upgrades**: Search, severity pills, sorting, Client Mode switch, Expand/Collapse All, Known/Trusted Device labels & notes, per-host Quick Actions (`Copy IP`, `Copy MAC`, `Web UI`, `Label/Trust`, `Re-scan`), Dark/Light theme, scan cancellation, elapsed timer, preflight diagnostics, GitHub release update checker, and keyboard shortcuts (`Ctrl+R`, `Ctrl+F`, `Ctrl+E`, `Esc`).
 
 ---
 
-### 💻 Stack & Dependencies
+### 🚀 Quick Start (From Source)
 
-<p align="left">
-  <a href="#"><img src="https://skillicons.dev/icons?i=python,git,windows,linux,vscode&perline=15" alt="Tech Stack Icons" /></a>
-</p>
+1. **Prerequisites**
+   * Python **3.11+** (tested on Python 3.14)
+   * Windows: [Npcap](https://npcap.com/) installed (recommended for Layer 2 ARP sweeps & MAC resolution; falls back cleanly to Layer 3 TCP discovery if absent)
 
-* **Core Logic:** Python 3, Scapy, pysmb, Requests, mac-vendor-lookup
-* **Interface:** CustomTkinter with threaded asynchronous scanning and live console output
-* **Reporting:** ReportLab PDF generation engine
-* **Driver Layer:** Npcap (required on Windows for raw packet capture)
+2. **Install & Run**
+   ```powershell
+   git clone https://github.com/danielharderpi-png/NetBaseline.git
+   cd NetBaseline
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python main.py
+   ```
+
+3. **Run Automated Tests**
+   ```powershell
+   .\venv\Scripts\python.exe -m unittest discover -s tests -v
+   ```
+
+4. **Build Standalone Windows Executable (`dist\NetBaseline.exe`)**
+   ```powershell
+   .\build.ps1
+   ```
+
+---
+
+### 🗂️ Project Architecture
+
+```text
+NetBaseline/
+├── main.py              # Main CustomTkinter GUI & scan orchestration
+├── scanner.py           # ARP/TCP discovery, UDP probes, HTTP/TLS/SMB & banners
+├── translator.py        # 32-port catalog, scan profiles & context-aware findings
+├── scoring.py           # Risk scoring, A+..F grading & remediation roadmap
+├── baseline.py          # Baseline JSON persistence, known devices & diff engine
+├── report.py            # Branded executive PDF generator (ReportLab)
+├── exporters.py         # Interactive HTML, CSV, and JSON baseline exporters
+├── version.py           # Version metadata, PyInstaller asset & data dir helpers
+├── ui/                  # Modular UI views, cards, dialogs & themes
+├── tests/               # Unit & integration test suite
+├── build.ps1            # Reproducible PyInstaller build + SHA-256 script
+└── CHANGELOG.md         # Release history
+```
 
 ---
 
 ### ⚖️ Rules of Engagement & Legal Framework
 
-NetBaseline is designed around strict **Rules of Engagement (ROE)** to keep network assessments controlled, transparent, and non-destructive.
-
-* **Read-Only / Non-Destructive:** No penetration testing payloads, stress testing, exploitation, or brute-force activity.
-* **Zero Configuration Changes:** The auditing engine does not modify routing tables, firewall ACLs, device configurations, or credentials.
-* **No Client Record Collection:** The tool does not download or retain customer records, payment information, or other business data as part of its baseline assessment.
-* **Authorized Assessments Only:** Engagements are paired with an on-site *Authorization to Test & Scope of Work (SOW)* and a *Hold Harmless Agreement* establishing the authorized testing scope and engagement terms.
-
-NetBaseline is intended for authorized assessments of networks where the operator has received explicit permission to conduct testing.
+NetBaseline is explicitly engineered to operate under strict **Rules of Engagement (ROE)**:
+* **Read-Only / Non-Destructive**: Zero exploitation payloads, zero DoS/stress testing, and zero password brute-forcing beyond basic factory default credential checks on the local gateway / SNMP read-only community probes.
+* **Zero Configuration Changes**: Never alters routing tables, firewall ACLs, shares, or device credentials.
+* **Zero Data Extraction**: Never reads, downloads, or caches customer files, database records, or payment data.
+* **Authorized Use Only**: Intended solely for networks where you hold explicit written authorization (*Authorization to Test / Scope of Work*).
 
 ---
 

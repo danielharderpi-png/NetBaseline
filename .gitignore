@@ -8,12 +8,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Generated Reports & PDFs (Prevents exposing client data)
+# Generated Reports, Baselines & Checksums
 *.pdf
-
-# PyInstaller Build Output & Executables
-build/
+*.netbaseline.json
+.netbaseline_data/
 dist/
+build/
 *.spec
 *.exe
 
