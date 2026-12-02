@@ -9,6 +9,8 @@
 
 **NetBaseline** is a standalone, local-first desktop security auditing engine engineered for small-to-medium businesses, clinics, offices, and IT consultants. It performs fast, strictly read-only discovery sweeps across local networks to uncover exposed services, weak gateway defaults, TLS hygiene issues, and configuration drift over time—translating every technical finding into **plain-English client explanations** and **executive-ready deliverables**.
 
+![NetBaseline v2.0 Live Demo](docs/demo.gif)
+
 ---
 
 ## What's New in v2.0.0
@@ -74,6 +76,7 @@ NetBaseline/
 ├── version.py           # Version metadata, PyInstaller asset & data dir helpers
 ├── ui/                  # Modular UI views, cards, dialogs & themes
 ├── tests/               # Unit & integration test suite
+├── docs/                # Demo media & documentation assets
 ├── scripts/             # Utility scripts (e.g. logo asset generator)
 ├── NetBaseline/logo/    # Application icons and branding assets
 ├── build.ps1            # Reproducible PyInstaller build + SHA-256 script
