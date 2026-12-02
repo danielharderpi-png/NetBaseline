@@ -1,14 +1,17 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=200&section=header&text=NetBaseline&fontSize=50&animation=fadeIn&fontAlignY=38&desc=Lightweight%20SMB%20Network%20%26%20Baseline%20Auditor%20%7C%20Local-First%20Security&descAlignY=51&descAlign=62" />
-</div>
+# **NetBaseline**
 
-### 🛡️ Non-Destructive SMB Network Security & Baseline Auditor (`v2.0.0`)
+**Non-Destructive SMB Network Security & Baseline Auditor (`v2.0.0`)**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/downloads/)
+[![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#quick-start-from-source)
+[![Release](https://img.shields.io/github/v/release/danielharderpi-png/NetBaseline)](https://github.com/danielharderpi-png/NetBaseline/releases)
 
 **NetBaseline** is a standalone, local-first desktop security auditing engine engineered for small-to-medium businesses, clinics, offices, and IT consultants. It performs fast, strictly read-only discovery sweeps across local networks to uncover exposed services, weak gateway defaults, TLS hygiene issues, and configuration drift over time—translating every technical finding into **plain-English client explanations** and **executive-ready deliverables**.
 
 ---
 
-### ✨ What's New in v2.0.0
+## What's New in v2.0.0
 
 * **True Baseline Snapshots & Drift Comparison (`Baseline Diff`)**: Save `.netbaseline.json` snapshots automatically or on demand and compare scans by normalized MAC address to spot **new/rogue devices**, **offline assets**, **IP changes**, **newly opened ports**, **remediated services**, and **score deltas**.
 * **Weighted Risk Scoring & Posture Grading (`A+` to `F`)**: 5-tier severity model (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `SECURE`), 0–100 host/network scores, and an automatically grouped **Prioritized Remediation Roadmap**.
@@ -17,7 +20,7 @@
   * **Standard (24 ports)**: Recommended SMB profile adding databases (`MSSQL`, `MySQL`, `PostgreSQL`, `Redis`), `MQTT`, `VNC`, `LDAP`, `SNMP`, `DNS`, and `UPnP/SSDP`.
   * **Deep (32 ports)**: Full sweep adding `POP3`, `IMAP`, `LDAPS`, `WinRM (5985/5986)`, unauthenticated `Docker API (2375)`, `Elasticsearch (9200)`, and `MongoDB (27017)`.
 * **True UDP & Hostname Discovery**: Active read-only **UDP/161 SNMP** community checks (`public`/`private`), **UDP/53 DNS** open-recursion checks, **UDP/1900 UPnP/SSDP** discovery, and **UDP/137 NetBIOS (`NBSTAT`)** hostname fallback.
-* **TLS Certificate & HTTP Intelligence**: Inspects HTTPS/LDAPS/WinRM-HTTPS certificates for **expired**, **expiring (<30 days)**, **self-signed**, or **deprecated TLS (1.0/1.1)** protocols, and detects safe `HTTP → HTTPS` redirects without false positives.
+* **TLS Certificate & HTTP Intelligence**: Inspects HTTPS/LDAPS/WinRM-HTTPS certificates for **expired**, **expiring (<30 days)**, **self-signed**, or **deprecated TLS (1.0/1.1)** protocols, and detects safe `HTTP -> HTTPS` redirects without false positives.
 * **Adapter & Custom CIDR Selector**: Auto-detects active IPv4 interfaces with real subnet masks (no longer locked to `/24`) and supports CIDR, IP ranges (`192.168.1.1-50`), or comma-separated lists, with automatic TCP-sweep fallback if Npcap is unavailable.
 * **Executive Multi-Format Deliverables**:
   * **Branded PDF Report** with NetBaseline logo, client/site/auditor metadata, KPI posture summary, remediation roadmap, wrapped inventory tables, optional baseline drift summary, and optional plain-English appendix.
@@ -25,9 +28,11 @@
   * **Excel-Ready CSV** and **Portable JSON Baseline**.
 * **Quality-of-Life Upgrades**: Search, severity pills, sorting, Client Mode switch, Expand/Collapse All, Known/Trusted Device labels & notes, per-host Quick Actions (`Copy IP`, `Copy MAC`, `Web UI`, `Label/Trust`, `Re-scan`), Dark/Light theme, scan cancellation, elapsed timer, preflight diagnostics, GitHub release update checker, and keyboard shortcuts (`Ctrl+R`, `Ctrl+F`, `Ctrl+E`, `Esc`).
 
+See [CHANGELOG.md](CHANGELOG.md) for full release notes.
+
 ---
 
-### 🚀 Quick Start (From Source)
+## Quick Start (From Source)
 
 1. **Prerequisites**
    * Python **3.11+** (tested on Python 3.14)
@@ -55,7 +60,7 @@
 
 ---
 
-### 🗂️ Project Architecture
+## Project Architecture
 
 ```text
 NetBaseline/
@@ -69,15 +74,22 @@ NetBaseline/
 ├── version.py           # Version metadata, PyInstaller asset & data dir helpers
 ├── ui/                  # Modular UI views, cards, dialogs & themes
 ├── tests/               # Unit & integration test suite
+├── scripts/             # Utility scripts (e.g. logo asset generator)
+├── NetBaseline/logo/    # Application icons and branding assets
 ├── build.ps1            # Reproducible PyInstaller build + SHA-256 script
-└── CHANGELOG.md         # Release history
+├── NetBaseline.spec     # PyInstaller packaging specification
+├── CHANGELOG.md         # Release history
+├── CONTRIBUTING.md      # Contribution guidelines
+├── SECURITY.md          # Security policy & responsible disclosure
+└── LICENSE              # MIT License
 ```
 
 ---
 
-### ⚖️ Rules of Engagement & Legal Framework
+## Rules of Engagement & Legal Framework
 
 NetBaseline is explicitly engineered to operate under strict **Rules of Engagement (ROE)**:
+
 * **Read-Only / Non-Destructive**: Zero exploitation payloads, zero DoS/stress testing, and zero password brute-forcing beyond basic factory default credential checks on the local gateway / SNMP read-only community probes.
 * **Zero Configuration Changes**: Never alters routing tables, firewall ACLs, shares, or device credentials.
 * **Zero Data Extraction**: Never reads, downloads, or caches customer files, database records, or payment data.
@@ -85,9 +97,17 @@ NetBaseline is explicitly engineered to operate under strict **Rules of Engageme
 
 ---
 
-<div align="center">
+## Contributing & Security
 
-[![Portfolio](https://img.shields.io/badge/Web-helloterminalio.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://helloterminalio.com)
-[![GitHub](https://img.shields.io/badge/GitHub-danielharderpi--png-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/danielharderpi-png)
+* **Contributing**: Pull requests and bug reports are welcome—see [CONTRIBUTING.md](CONTRIBUTING.md).
+* **Security**: To report a vulnerability in NetBaseline, please follow [SECURITY.md](SECURITY.md).
 
-</div>
+---
+
+## License
+
+NetBaseline is released under the [MIT License](LICENSE).
+
+---
+
+[helloterminalio.com](https://helloterminalio.com) · [GitHub (@danielharderpi-png)](https://github.com/danielharderpi-png)

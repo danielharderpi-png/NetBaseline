@@ -7,6 +7,8 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
 
 # Generated Reports, Baselines & Checksums
 *.pdf
@@ -15,7 +17,9 @@ __pycache__/
 dist/
 build/
 *.spec
+!NetBaseline.spec
 *.exe
+*.log
 
 # Editor & OS Files
 .vscode/
